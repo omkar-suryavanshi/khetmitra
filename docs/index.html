@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KhetMitra - AI farm friend</title>
+<style>
+  :root { --green:#1F5F3A; --tint:#EEF4EF; --amber:#D98E04; --ink:#1A1A1A; --grey:#5F6B63; --line:#D5E2D8; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: "Segoe UI", Calibri, Arial, sans-serif; background:#E4ECE6; color:var(--ink); display:flex; justify-content:center; }
+  .phone { width:100%; max-width:460px; height:100vh; display:flex; flex-direction:column; background:#F7FAF7; box-shadow:0 0 30px rgba(0,0,0,.12); }
+  header { background:var(--green); color:#fff; padding:12px 16px; display:flex; align-items:center; gap:12px; }
+  .logo { width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,.15); display:grid; place-items:center; font-size:22px; }
+  header h1 { font-size:18px; margin:0; }
+  header small { opacity:.8; font-size:12px; }
+  header select { margin-left:auto; border-radius:16px; border:none; padding:6px 10px; font-size:14px; background:#fff; color:var(--green); font-weight:600; }
+  #msgs { flex:1; overflow-y:auto; padding:14px; display:flex; flex-direction:column; gap:10px; }
+  .msg { max-width:85%; padding:10px 12px; border-radius:14px; line-height:1.45; font-size:15px; white-space:pre-wrap; word-wrap:break-word; }
+  .me { align-self:flex-end; background:var(--green); color:#fff; border-bottom-right-radius:4px; }
+  .bot { align-self:flex-start; background:#fff; border:1px solid var(--line); border-bottom-left-radius:4px; }
+  .me img { max-width:200px; border-radius:10px; display:block; }
+  .bot .title { font-weight:700; color:var(--green); margin-bottom:4px; }
+  .bot .src { font-size:11px; color:var(--grey); margin-top:6px; }
+  .bot .heat { width:100%; max-width:260px; border-radius:10px; display:block; margin:6px 0; }
+  .bars div { display:flex; align-items:center; gap:6px; font-size:12px; margin:2px 0; }
+  .bars span.l { width:110px; color:var(--grey); }
+  .bars span.b { height:8px; background:var(--green); border-radius:4px; }
+  .speak { border:none; background:var(--tint); color:var(--green); border-radius:12px; padding:3px 10px; font-size:12px; cursor:pointer; margin-top:6px; }
+  .chips { display:flex; gap:8px; overflow-x:auto; padding:8px 12px; border-top:1px solid var(--line); background:#fff; }
+  .chip { flex:none; border:1px solid var(--green); color:var(--green); background:#fff; border-radius:16px; padding:6px 12px; font-size:13px; cursor:pointer; }
+  .bar { display:flex; gap:8px; padding:10px 12px; background:#fff; align-items:center; }
+  .bar input[type=text] { flex:1; border:1px solid var(--line); border-radius:22px; padding:11px 14px; font-size:15px; outline:none; }
+  .ibtn { width:44px; height:44px; flex:none; border-radius:50%; border:none; background:var(--green); color:#fff; font-size:19px; cursor:pointer; display:grid; place-items:center; }
+  .ibtn.alt { background:var(--tint); color:var(--green); }
+  .ibtn.rec { background:#C0392B; animation:pulse 1s infinite; }
+  @keyframes pulse { 50% { transform:scale(1.08); } }
+  .picker { display:none; grid-template-columns:repeat(6,1fr); gap:6px; padding:8px 12px; background:#fff; border-top:1px solid var(--line); }
+  .picker.on { display:grid; }
+  .picker img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:8px; cursor:pointer; }
+  .picker .up { grid-column:span 6; }
+  .typing { color:var(--grey); font-style:italic; }
+  svg text { font-size:10px; fill:var(--grey); }
+</style>
+</head>
+<body>
+<div class="phone">
+  <header>
+    <div class="logo">🌱</div>
+    <div><h1>KhetMitra</h1><small id="sub">AI farm friend</small></div>
+    <select id="lang" aria-label="Language">
+      <option value="en">English</option>
+      <option value="hi">हिंदी</option>
+      <option value="mr">मराठी</option>
+    </select>
+  </header>
+  <div id="msgs"></div>
+  <div class="picker" id="picker"></div>
+  <div class="chips" id="chips"></div>
+  <div class="bar">
+    <button class="ibtn alt" id="cam" title="Send a leaf photo">📷</button>
+    <input type="file" id="file" accept="image/*" hidden>
+    <input type="text" id="txt" autocomplete="off">
+    <button class="ibtn alt" id="mic" title="Speak">🎤</button>
+    <button class="ibtn" id="send" title="Send">➤</button>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+<script>
+// In-browser engine for the static KhetMitra demo: same logic as the FastAPI server,
+// with the disease model running through ONNX Runtime Web.
+ort.env.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/";
+let DATA = null, SESSION = null;
+const dataReady = fetch("data.json").then(r => r.json()).then(d => (DATA = d));
+
+// ---------- advisory: char_wb n-gram TF-IDF, identical to scikit-learn's analyzer ----------
+function ngrams(text) {
+  const out = [];
+  for (const raw of text.toLowerCase().replace(/\s+/g, " ").split(" ")) {
+    if (!raw) continue;
+    const w = Array.from(" " + raw + " ");
+    for (let n = 2; n <= 4; n++) {
+      let off = 0;
+      out.push(w.slice(off, off + n).join(""));
+      while (off + n < w.length) { off++; out.push(w.slice(off, off + n).join("")); }
+      if (off === 0) break;
+    }
+  }
+  return out;
+}
+function retrieve(q, lang) {
+  const tf = {};
+  for (const g of ngrams(q)) { const j = DATA.vocab[g]; if (j !== undefined) tf[j] = (tf[j] || 0) + 1; }
+  let norm = 0; for (const j in tf) { tf[j] *= DATA.idf[j]; norm += tf[j] * tf[j]; }
+  norm = Math.sqrt(norm) || 1;
+  let best = -1, bestS = 0;
+  DATA.docs.forEach((d, i) => { let s = 0; for (const j in tf) if (d[j]) s += (tf[j] / norm) * d[j]; if (s > bestS) { bestS = s; best = i; } });
+  if (best < 0 || bestS < 0.12) return { type: "advice", text: DATA.fallback[lang] };
+  const e = DATA.kb[best];
+  return { type: "advice", title: e.title[lang], text: e.answer[lang], source: e.source };
+}
+async function localChat(text, lang) {
+  await dataReady;
+  const t = text.toLowerCase();
+  if (DATA.price_words.some(w => t.includes(w))) {
+    const crop = Object.keys(DATA.crop_words).find(c => DATA.crop_words[c].some(w => t.includes(w)));
+    if (!crop) return { type: "advice", text: DATA.ask_crop[lang] };
+    return DATA.prices[crop][lang];
+  }
+  return retrieve(text, lang);
+}
+
+// ---------- diagnosis: LeafNet (EfficientNet-B0) + class activation heatmap ----------
+const MEAN = [0.485, 0.456, 0.406], STD = [0.229, 0.224, 0.225];
+const INFERNO = [[0, 0, 4], [87, 16, 110], [188, 55, 84], [249, 142, 9], [252, 255, 164]];
+function inferno(v) {
+  const x = Math.min(0.9999, Math.max(0, v)) * 4, i = Math.floor(x), f = x - i;
+  return INFERNO[i].map((c, k) => c + f * (INFERNO[i + 1][k] - c));
+}
+function bilinear(src, s, d) { // s x s -> d x d, align_corners=false like PyTorch
+  const out = new Float32Array(d * d), sc = s / d;
+  for (let y = 0; y < d; y++) for (let x = 0; x < d; x++) {
+    const sy = Math.min(s - 1, Math.max(0, (y + 0.5) * sc - 0.5)), sx = Math.min(s - 1, Math.max(0, (x + 0.5) * sc - 0.5));
+    const y0 = Math.floor(sy), x0 = Math.floor(sx), y1 = Math.min(s - 1, y0 + 1), x1 = Math.min(s - 1, x0 + 1);
+    const fy = sy - y0, fx = sx - x0;
+    out[y * d + x] = (1 - fy) * ((1 - fx) * src[y0 * s + x0] + fx * src[y0 * s + x1]) + fy * ((1 - fx) * src[y1 * s + x0] + fx * src[y1 * s + x1]);
+  }
+  return out;
+}
+async function localDiagnose(blob, lang) {
+  await dataReady;
+  if (!SESSION) SESSION = await ort.InferenceSession.create("leafnet.onnx");
+  const bmp = await createImageBitmap(blob);
+  const s = 256 / Math.min(bmp.width, bmp.height);
+  const rw = Math.round(bmp.width * s), rh = Math.round(bmp.height * s);
+  const c = document.createElement("canvas"); c.width = 224; c.height = 224;
+  const ctx = c.getContext("2d");
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(bmp, -Math.floor((rw - 224) / 2), -Math.floor((rh - 224) / 2), rw, rh);
+  const px = ctx.getImageData(0, 0, 224, 224);
+  const input = new Float32Array(3 * 224 * 224);
+  for (let i = 0; i < 224 * 224; i++) for (let k = 0; k < 3; k++)
+    input[k * 224 * 224 + i] = (px.data[i * 4 + k] / 255 - MEAN[k]) / STD[k];
+  const res = await SESSION.run({ image: new ort.Tensor("float32", input, [1, 3, 224, 224]) });
+  const probs = Array.from(res.probs.data), idx = probs.indexOf(Math.max(...probs));
+  const cam = bilinear(res.cams.data.slice(idx * 49, idx * 49 + 49), 7, 224);
+  let lo = Infinity, hi = -Infinity; for (const v of cam) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
+  for (let i = 0; i < 224 * 224; i++) {
+    const col = inferno((cam[i] - lo) / (hi - lo + 1e-8));
+    for (let k = 0; k < 3; k++) px.data[i * 4 + k] = 0.55 * px.data[i * 4 + k] + 0.45 * col[k];
+  }
+  ctx.putImageData(px, 0, 0);
+  const out = document.createElement("canvas"); out.width = 336; out.height = 336;
+  out.getContext("2d").drawImage(c, 0, 0, 336, 336);
+  const label = DATA.classes[idx], conf = probs[idx], pct = Math.round(conf * 100);
+  const text = conf < 0.6 ? DATA.low[lang]
+    : `${DATA.names[label][lang]} (${DATA.sure[lang].replace("{p}", pct)}). ${DATA.advice[label][lang]}`;
+  return {
+    type: "diagnosis", label, name: DATA.names[label][lang], confidence: conf,
+    probs: Object.fromEntries(DATA.classes.map((k, i) => [k, probs[i]])),
+    heatmap: out.toDataURL("image/png"), text,
+  };
+}
+
+const T = {
+  en: { sub:"AI farm friend", ph:"Ask anything about your farm…", hello:"Namaste! I am KhetMitra.\n\n📷 Send a leaf photo and I will check it for disease.\n🎤 Ask me by voice or text about pests, water, fertiliser or schemes.\n💰 Ask a mandi price, like \"tomato price\".",
+        chips:["📷 Check a leaf","Tomato price","Onion price","Brown rings on tomato leaves","Onion storage","PM-KISAN"],
+        think:"KhetMitra is thinking…", listen:"Speak now…", nomic:"Voice input needs Google Chrome or Edge.", listenBtn:"🔊 Listen",
+        upload:"Upload your own photo", leafNote:"Leaf check works on bean leaves in this prototype.", fc:"Next 7 days (forecast)", past:"Last 30 days", sure:"How sure the model is" },
+  hi: { sub:"एआई खेत मित्र", ph:"अपनी खेती के बारे में कुछ भी पूछें…", hello:"नमस्ते! मैं खेतमित्र हूँ।\n\n📷 पत्ते की फ़ोटो भेजें, मैं रोग की जाँच करूँगा।\n🎤 कीट, पानी, खाद या योजनाओं के बारे में बोलकर या लिखकर पूछें।\n💰 मंडी भाव पूछें, जैसे \"टमाटर का भाव\"।",
+        chips:["📷 पत्ता जाँचें","टमाटर का भाव","प्याज़ का भाव","टमाटर के पत्तों पर भूरे धब्बे","प्याज भंडारण","पीएम किसान"],
+        think:"खेतमित्र सोच रहा है…", listen:"अब बोलिए…", nomic:"आवाज़ के लिए Google Chrome या Edge चाहिए।", listenBtn:"🔊 सुनें",
+        upload:"अपनी फ़ोटो भेजें", leafNote:"इस प्रोटोटाइप में पत्ता जाँच बीन्स के पत्तों पर काम करती है।", fc:"अगले 7 दिन (अनुमान)", past:"पिछले 30 दिन", sure:"मॉडल को कितना भरोसा है" },
+  mr: { sub:"एआय शेत मित्र", ph:"तुमच्या शेतीबद्दल काहीही विचारा…", hello:"नमस्कार! मी खेतमित्र.\n\n📷 पानाचा फोटो पाठवा, मी रोग तपासेन.\n🎤 कीड, पाणी, खत किंवा योजनांबद्दल बोलून किंवा लिहून विचारा.\n💰 बाजारभाव विचारा, जसे \"टोमॅटो भाव\".",
+        chips:["📷 पान तपासा","टोमॅटो भाव","कांदा भाव","टोमॅटो पानांवर तपकिरी ठिपके","कांदा साठवण","पीएम किसान"],
+        think:"खेतमित्र विचार करत आहे…", listen:"आता बोला…", nomic:"आवाजासाठी Google Chrome किंवा Edge लागेल.", listenBtn:"🔊 ऐका",
+        upload:"तुमचा फोटो पाठवा", leafNote:"या प्रोटोटाइपमध्ये पान तपासणी घेवड्याच्या पानांवर चालते.", fc:"पुढचे 7 दिवस (अंदाज)", past:"मागचे 30 दिवस", sure:"मॉडेलला किती खात्री आहे" },
+};
+const VOICE = { en:"en-IN", hi:"hi-IN", mr:"mr-IN" };
+const EXAMPLES = ["bean_rust_1","angular_leaf_spot_1","healthy_1","bean_rust_2","angular_leaf_spot_2","healthy_2"];
+const CLASS = { angular_leaf_spot:{en:"Angular leaf spot",hi:"एंगुलर लीफ स्पॉट",mr:"अँग्युलर लीफ स्पॉट"}, bean_rust:{en:"Bean rust",hi:"बीन रस्ट",mr:"बीन रस्ट"}, healthy:{en:"Healthy",hi:"स्वस्थ",mr:"निरोगी"} };
+const $ = id => document.getElementById(id);
+let lang = "en", spokeLast = false;
+
+function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function scroll() { const m = $("msgs"); m.scrollTop = m.scrollHeight; m.querySelectorAll("img").forEach(i => { if (!i.complete) i.onload = () => { m.scrollTop = m.scrollHeight; }; }); }
+
+function speak(text) {
+  if (!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text.replace(/₹/g, " rupees "));
+  u.lang = VOICE[lang];
+  const v = speechSynthesis.getVoices().find(v => v.lang === VOICE[lang]) || speechSynthesis.getVoices().find(v => v.lang.startsWith(lang));
+  if (v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+
+function addMe(html) { const m = el("div", "msg me", html); $("msgs").append(m); scroll(); return m; }
+function addBot(r) {
+  const m = el("div", "msg bot");
+  if (r.title) m.append(el("div", "title", esc(r.title)));
+  if (r.type === "diagnosis") {
+    m.append(el("div", "title", esc(r.name)));
+    const img = el("img", "heat"); img.src = r.heatmap; img.alt = "Grad-CAM heatmap"; m.append(img);
+    const bars = el("div", "bars", `<div style="font-size:12px;color:var(--grey)">${T[lang].sure}</div>`);
+    Object.entries(r.probs).sort((a, b) => b[1] - a[1]).forEach(([k, p]) =>
+      bars.append(el("div", "", `<span class="l">${CLASS[k][lang]}</span><span class="b" style="width:${Math.max(2, p * 120)}px"></span><span>${Math.round(p * 100)}%</span>`)));
+    m.append(bars);
+  }
+  if (r.type === "price") m.append(chart(r));
+  m.append(el("div", "", esc(r.text)));
+  if (r.source) m.append(el("div", "src", "Source: " + esc(r.source)));
+  if (r.note) m.append(el("div", "src", esc(r.note)));
+  const b = el("button", "speak", T[lang].listenBtn); b.onclick = () => speak(r.text); m.append(b);
+  $("msgs").append(m); scroll();
+  if (spokeLast) speak(r.text);
+}
+
+function chart(r) {
+  const pts = r.history.concat(r.forecast), W = 300, H = 140, P = 28;
+  const ps = pts.map(p => p.p), lo = Math.min(...ps) * 0.97, hi = Math.max(...ps) * 1.03;
+  const x = i => P + i * (W - P - 6) / (pts.length - 1), y = v => H - 18 - (v - lo) / (hi - lo) * (H - 30);
+  const line = (arr, off) => arr.map((p, i) => `${x(i + off).toFixed(1)},${y(p.p).toFixed(1)}`).join(" ");
+  const n = r.history.length;
+  const fcLine = [r.history[n - 1]].concat(r.forecast);
+  return el("div", "", `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Price chart">
+    <text x="0" y="${y(hi / 1.03) + 4}">₹${Math.round(hi / 1.03)}</text><text x="0" y="${y(lo / 0.97) + 4}">₹${Math.round(lo / 0.97)}</text>
+    <line x1="${x(n - 1)}" y1="8" x2="${x(n - 1)}" y2="${H - 18}" stroke="#D5E2D8" stroke-dasharray="3 3"/>
+    <polyline fill="none" stroke="#1F5F3A" stroke-width="2" points="${line(r.history, 0)}"/>
+    <polyline fill="none" stroke="#D98E04" stroke-width="2.5" stroke-dasharray="5 3" points="${line(fcLine, n - 1)}"/>
+    <text x="${P}" y="${H - 4}">— ${T[lang].past}</text><text x="${W - 4}" y="${H - 4}" text-anchor="end" style="fill:#D98E04">- - ${T[lang].fc}</text>
+  </svg><div class="title">${esc(r.crop)} · ${esc(r.mandi)}</div>`);
+}
+
+async function run(job) {
+  const t = el("div", "msg bot typing", T[lang].think); $("msgs").append(t); scroll();
+  try { addBot(await job); }
+  catch (e) { console.error(e); addBot({ text: "Something went wrong: " + e.message }); }
+  finally { t.remove(); }
+}
+
+function sendText(text, viaVoice = false) {
+  text = text.trim(); if (!text) return;
+  spokeLast = viaVoice;
+  addMe(esc(text)); $("txt").value = "";
+  run(localChat(text, lang));
+}
+
+function sendPhoto(blob, src) {
+  spokeLast = false; $("picker").classList.remove("on");
+  addMe(`<img src="${src}" alt="leaf photo">`);
+  run(localDiagnose(blob, lang));
+}
+
+function buildPicker() {
+  const p = $("picker"); p.innerHTML = "";
+  EXAMPLES.forEach(n => {
+    const img = el("img"); img.src = `examples/${n}.jpg`; img.alt = n;
+    img.onclick = async () => sendPhoto(await (await fetch(img.src)).blob(), img.src);
+    p.append(img);
+  });
+  const up = el("button", "chip up", "⬆ " + T[lang].upload); up.onclick = () => $("file").click(); p.append(up);
+  p.append(el("div", "src up", T[lang].leafNote));
+}
+
+function setLang(l) {
+  lang = l; $("sub").textContent = T[l].sub; $("txt").placeholder = T[l].ph;
+  const c = $("chips"); c.innerHTML = "";
+  T[l].chips.forEach((t, i) => { const b = el("button", "chip", esc(t)); b.onclick = () => i === 0 ? $("picker").classList.toggle("on") : sendText(t); c.append(b); });
+  buildPicker();
+  $("msgs").innerHTML = ""; addBot({ text: T[l].hello });
+}
+
+$("lang").onchange = e => setLang(e.target.value);
+$("send").onclick = () => sendText($("txt").value);
+$("txt").onkeydown = e => { if (e.key === "Enter") sendText($("txt").value); };
+$("cam").onclick = () => $("picker").classList.toggle("on");
+$("file").onchange = e => { const f = e.target.files[0]; if (f) sendPhoto(f, URL.createObjectURL(f)); e.target.value = ""; };
+
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+$("mic").onclick = () => {
+  if (!SR) { addBot({ text: T[lang].nomic }); return; }
+  const rec = new SR(); rec.lang = VOICE[lang]; rec.interimResults = false;
+  $("mic").classList.add("rec"); $("txt").placeholder = T[lang].listen;
+  rec.onresult = e => sendText(e.results[0][0].transcript, true);
+  rec.onend = () => { $("mic").classList.remove("rec"); $("txt").placeholder = T[lang].ph; };
+  rec.onerror = () => {};
+  rec.start();
+};
+speechSynthesis && speechSynthesis.getVoices();
+setLang("en");
+</script>
+</body>
+</html>
