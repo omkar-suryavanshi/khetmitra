@@ -1,6 +1,8 @@
 // In-browser engine for the static KhetMitra demo: same logic as the FastAPI server,
 // with the disease model running through ONNX Runtime Web.
-ort.env.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/";
+// Runtime files are served from docs/ort (onnxruntime-web 1.20.1 from npm), single-threaded.
+ort.env.wasm.wasmPaths = new URL("ort/", location.href).href;
+ort.env.wasm.numThreads = 1;
 let DATA = null, SESSION = null;
 const dataReady = fetch("data.json").then(r => r.json()).then(d => (DATA = d));
 

@@ -135,7 +135,7 @@ function sendPhoto(blob, src) {
     html, n = re.subn(r"async function post\(url, fd\) \{.*?(?=function buildPicker)", lambda m: local, html, flags=re.S)
     assert n == 1
     html = html.replace("/static/examples/", "examples/")
-    html = html.replace("<script>\n", '<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>\n<script>\n' + engine + "\n", 1)
+    html = html.replace("<script>\n", '<script src="ort/ort.wasm.min.js"></script>\n<script>\n' + engine + "\n", 1)
     (OUT / "index.html").write_text(html, encoding="utf-8")
     print("index.html written")
 
