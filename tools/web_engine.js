@@ -60,9 +60,27 @@ function bilinear(src, s, d) { // s x s -> d x d, align_corners=false like PyTor
   }
   return out;
 }
+// Start downloading the model as soon as the page opens, and show progress in the header.
+function setStatus(t) { const e = document.getElementById("sub"); if (e) e.textContent = t; }
+const modelReady = (async () => {
+  const res = await fetch("leafnet.onnx");
+  const total = +res.headers.get("content-length") || 16036861;
+  const reader = res.body.getReader(), parts = []; let got = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    parts.push(value); got += value.length;
+    setStatus(`Loading AI model… ${Math.min(99, Math.round(got / total * 100))}%`);
+  }
+  const buf = new Uint8Array(got); let o = 0; for (const p of parts) { buf.set(p, o); o += p.length; }
+  SESSION = await ort.InferenceSession.create(buf);
+  setStatus(T[lang].sub);
+  return SESSION;
+})();
+
 async function localDiagnose(blob, lang) {
   await dataReady;
-  if (!SESSION) SESSION = await ort.InferenceSession.create("leafnet.onnx");
+  await modelReady;
   const bmp = await createImageBitmap(blob);
   const s = 256 / Math.min(bmp.width, bmp.height);
   const rw = Math.round(bmp.width * s), rh = Math.round(bmp.height * s);
