@@ -1,0 +1,101 @@
+[
+  {
+    "id": "early_blight",
+    "keywords": ["tomato brown rings spots leaves early blight", "टमाटर पत्ते भूरे धब्बे छल्ले अगेती झुलसा", "टोमॅटो पाने तपकिरी ठिपके करपा लवकर करपा"],
+    "title": {"en": "Tomato early blight", "hi": "टमाटर का अगेती झुलसा", "mr": "टोमॅटोवरील लवकर करपा"},
+    "answer": {
+      "en": "Brown spots with rings on the lower leaves are usually early blight. Remove and destroy the lower infected leaves, mulch the soil so splashes do not reach the leaves, water at the base and not from above, and do not grow tomato or potato in the same field next season. For a spray, ask your Krishi Vigyan Kendra for the fungicide and dose.",
+      "hi": "नीचे की पत्तियों पर छल्लेदार भूरे धब्बे आमतौर पर अगेती झुलसा होते हैं। संक्रमित निचली पत्तियाँ तोड़कर नष्ट करें, मिट्टी पर मल्च बिछाएँ, पानी जड़ में दें ऊपर से नहीं, और अगले मौसम में उसी खेत में टमाटर या आलू न लगाएँ। छिड़काव के लिए कृषि विज्ञान केंद्र से दवा और मात्रा पूछें।",
+      "mr": "खालच्या पानांवर वर्तुळाकार तपकिरी ठिपके म्हणजे सहसा लवकर करपा. बाधित खालची पाने तोडून नष्ट करा, जमिनीवर आच्छादन करा, पाणी मुळाशी द्या वरून नको, आणि पुढच्या हंगामात त्याच शेतात टोमॅटो किंवा बटाटा लावू नका. फवारणीसाठी कृषी विज्ञान केंद्राकडून औषध आणि प्रमाण विचारा."
+    },
+    "source": "General extension guidance (demo knowledge base)"
+  },
+  {
+    "id": "late_blight",
+    "keywords": ["late blight dark water soaked patches leaves rot potato tomato cold humid", "पछेती झुलसा काले गीले धब्बे आलू टमाटर ठंड नमी", "उशिरा करपा काळे ओलसर डाग बटाटा टोमॅटो थंडी दमट"],
+    "title": {"en": "Late blight", "hi": "पछेती झुलसा", "mr": "उशिरा येणारा करपा"},
+    "answer": {
+      "en": "Dark, water-soaked patches that spread fast in cool, damp weather point to late blight. Act quickly: remove and bury or burn affected plants, avoid evening watering, and improve air flow. Contact your Krishi Vigyan Kendra the same day for a recommended spray, because this disease can wipe out a field within a week.",
+      "hi": "ठंडे और नम मौसम में तेज़ी से फैलने वाले काले, गीले धब्बे पछेती झुलसा के लक्षण हैं। जल्दी कदम उठाएँ: प्रभावित पौधे हटाकर गाड़ दें या जला दें, शाम को पानी न दें और हवा का आवागमन बढ़ाएँ। उसी दिन कृषि विज्ञान केंद्र से छिड़काव की सलाह लें, क्योंकि यह रोग एक हफ़्ते में खेत खत्म कर सकता है।",
+      "mr": "थंड आणि दमट हवामानात वेगाने पसरणारे काळे, ओलसर डाग हे उशिरा करप्याचे लक्षण आहे. लवकर उपाय करा: बाधित झाडे काढून पुरा किंवा जाळा, संध्याकाळी पाणी देऊ नका आणि हवा खेळती ठेवा. त्याच दिवशी कृषी विज्ञान केंद्राकडून फवारणीचा सल्ला घ्या, कारण हा रोग आठवड्याभरात शेत नष्ट करू शकतो."
+    },
+    "source": "General extension guidance (demo knowledge base)"
+  },
+  {
+    "id": "sucking_pests",
+    "keywords": ["whitefly aphids insects pests sucking leaves curling sticky", "सफेद मक्खी माहू कीट कीड़े पत्ते मुड़ना", "पांढरी माशी मावा कीड किडे पाने वळणे"],
+    "title": {"en": "Whitefly and aphids", "hi": "सफेद मक्खी और माहू", "mr": "पांढरी माशी आणि मावा"},
+    "answer": {
+      "en": "Curling leaves with tiny insects underneath usually mean whitefly or aphids. Put up yellow sticky traps, remove weeds around the field, and use a neem-based spray as per the label. Spray chemical insecticides only if the pest keeps growing, and only as advised by your Krishi Vigyan Kendra.",
+      "hi": "पत्तियों के नीचे छोटे कीड़े और मुड़ी पत्तियाँ आमतौर पर सफेद मक्खी या माहू होते हैं। पीले चिपचिपे ट्रैप लगाएँ, खेत के आसपास खरपतवार हटाएँ और लेबल के अनुसार नीम आधारित छिड़काव करें। रासायनिक कीटनाशक तभी डालें जब कीट बढ़ते रहें, और कृषि विज्ञान केंद्र की सलाह से ही।",
+      "mr": "पानांखाली लहान किडे आणि वळलेली पाने म्हणजे सहसा पांढरी माशी किंवा मावा. पिवळे चिकट सापळे लावा, शेताभोवतीचे तण काढा आणि लेबलप्रमाणे निंबोळी आधारित फवारणी करा. कीड वाढत राहिली तरच रासायनिक कीटकनाशक वापरा, तेही कृषी विज्ञान केंद्राच्या सल्ल्यानेच."
+    },
+    "source": "General extension guidance (demo knowledge base)"
+  },
+  {
+    "id": "watering_heat",
+    "keywords": ["water irrigation drip heat summer how much watering", "पानी सिंचाई ड्रिप गर्मी कितना पानी", "पाणी सिंचन ठिबक उन्हाळा किती पाणी"],
+    "title": {"en": "Watering in hot weather", "hi": "गर्मी में सिंचाई", "mr": "उन्हाळ्यात पाणी व्यवस्थापन"},
+    "answer": {
+      "en": "Water early in the morning or in the evening so less is lost to heat. Drip irrigation saves a lot of water and keeps leaves dry, which also lowers disease. Mulching with straw or plastic keeps the soil moist for longer. Check the soil a few centimetres deep: water only when it feels dry.",
+      "hi": "सुबह जल्दी या शाम को पानी दें ताकि गर्मी में कम पानी उड़े। ड्रिप सिंचाई से बहुत पानी बचता है और पत्तियाँ सूखी रहती हैं, जिससे रोग भी कम होते हैं। पुआल या प्लास्टिक मल्च से मिट्टी देर तक नम रहती है। कुछ सेंटीमीटर गहराई पर मिट्टी देखें: सूखी लगे तभी पानी दें।",
+      "mr": "सकाळी लवकर किंवा संध्याकाळी पाणी द्या म्हणजे उन्हात कमी पाणी वाया जाईल. ठिबक सिंचनाने खूप पाणी वाचते आणि पाने कोरडी राहतात, त्यामुळे रोगही कमी होतात. पेंढा किंवा प्लास्टिक आच्छादनाने जमीन जास्त काळ ओलसर राहते. काही सेंटीमीटर खोल माती तपासा: कोरडी वाटली तरच पाणी द्या."
+    },
+    "source": "General extension guidance (demo knowledge base)"
+  },
+  {
+    "id": "fertiliser",
+    "keywords": ["fertilizer fertiliser urea manure nutrients how much soil test soil health card", "खाद उर्वरक यूरिया गोबर मिट्टी जाँच सॉयल हेल्थ कार्ड", "खत युरिया शेणखत माती परीक्षण मृदा आरोग्य पत्रिका"],
+    "title": {"en": "Fertiliser and soil testing", "hi": "खाद और मिट्टी जाँच", "mr": "खत आणि माती परीक्षण"},
+    "answer": {
+      "en": "Get your soil tested first. The free Soil Health Card from the government tells you exactly which nutrients your field lacks, so you do not waste money. Add well-rotted farmyard manure before planting, and split urea into small doses instead of one big dose. Too much urea makes plants soft and invites pests.",
+      "hi": "पहले मिट्टी की जाँच कराएँ। सरकार का मुफ़्त सॉयल हेल्थ कार्ड बताता है कि खेत में कौन से पोषक तत्व कम हैं, ताकि पैसा बर्बाद न हो। बुवाई से पहले अच्छी सड़ी गोबर खाद डालें और यूरिया एक बार में नहीं, छोटे हिस्सों में दें। ज़्यादा यूरिया से पौधे कमज़ोर होते हैं और कीट बढ़ते हैं।",
+      "mr": "आधी माती परीक्षण करा. सरकारची मोफत मृदा आरोग्य पत्रिका सांगते की शेतात कोणती अन्नद्रव्ये कमी आहेत, त्यामुळे पैसे वाया जात नाहीत. लागवडीपूर्वी चांगले कुजलेले शेणखत घाला आणि युरिया एकदम न देता थोड्या थोड्या मात्रेत द्या. जास्त युरियामुळे झाडे कमकुवत होतात आणि कीड वाढते."
+    },
+    "source": "Soil Health Card scheme, Government of India (summarised)"
+  },
+  {
+    "id": "onion_storage",
+    "keywords": ["onion storage rot sprout store keep longer chawl", "प्याज भंडारण सड़ना अंकुर रखना", "कांदा साठवण सडणे कोंब चाळ"],
+    "title": {"en": "Onion storage", "hi": "प्याज़ का भंडारण", "mr": "कांदा साठवण"},
+    "answer": {
+      "en": "Dry the harvested onions well in shade for two to three weeks before storing. Store only firm, undamaged bulbs in a well-ventilated onion store (chawl) with air flowing from below, in thin layers. Sort out rotting bulbs every couple of weeks. Good storage lets you wait for better prices instead of selling everything at harvest.",
+      "hi": "भंडारण से पहले काटे गए प्याज़ को दो से तीन हफ़्ते छाया में अच्छी तरह सुखाएँ। केवल सख्त, बिना चोट वाले प्याज़ को हवादार प्याज़ भंडार में पतली परतों में रखें, जहाँ नीचे से हवा आए। हर दो हफ़्ते में सड़े प्याज़ छाँटें। अच्छे भंडारण से आप कटाई पर सब बेचने के बजाय अच्छे भाव का इंतज़ार कर सकते हैं।",
+      "mr": "साठवणीपूर्वी काढलेला कांदा दोन ते तीन आठवडे सावलीत चांगला सुकवा. फक्त घट्ट, इजा न झालेला कांदा हवेशीर कांदा चाळीत पातळ थरात ठेवा, जिथे खालून हवा येईल. दर दोन आठवड्यांनी सडलेला कांदा वेगळा करा. चांगल्या साठवणीमुळे काढणीलाच सगळे विकण्याऐवजी चांगल्या भावाची वाट पाहता येते."
+    },
+    "source": "General extension guidance (demo knowledge base)"
+  },
+  {
+    "id": "pm_kisan",
+    "keywords": ["pm kisan scheme money 6000 government payment installment registration", "पीएम किसान योजना पैसा 6000 किस्त पंजीकरण", "पीएम किसान योजना पैसे 6000 हप्ता नोंदणी"],
+    "title": {"en": "PM-KISAN scheme", "hi": "पीएम-किसान योजना", "mr": "पीएम-किसान योजना"},
+    "answer": {
+      "en": "PM-KISAN gives eligible landholding farmer families 6,000 rupees a year, paid in three instalments of 2,000 rupees straight into the bank account. You can register on the PM-KISAN portal or at a Common Service Centre. Complete your e-KYC and link Aadhaar to your bank account, or the instalment can get stuck.",
+      "hi": "पीएम-किसान योजना में पात्र भूमिधारक किसान परिवारों को साल में 6,000 रुपये मिलते हैं, जो 2,000 रुपये की तीन किस्तों में सीधे बैंक खाते में आते हैं। पीएम-किसान पोर्टल या कॉमन सर्विस सेंटर पर पंजीकरण करें। ई-केवाईसी पूरा करें और आधार को बैंक खाते से जोड़ें, वरना किस्त रुक सकती है।",
+      "mr": "पीएम-किसान योजनेत पात्र जमीनधारक शेतकरी कुटुंबांना वर्षाला 6,000 रुपये मिळतात, जे 2,000 रुपयांच्या तीन हप्त्यांत थेट बँक खात्यात येतात. पीएम-किसान पोर्टलवर किंवा आपले सरकार सेवा केंद्रात नोंदणी करा. ई-केवायसी पूर्ण करा आणि आधार बँक खात्याशी जोडा, नाहीतर हप्ता अडकू शकतो."
+    },
+    "source": "PM-KISAN, Government of India (summarised)"
+  },
+  {
+    "id": "crop_insurance",
+    "keywords": ["crop insurance pmfby fasal bima premium loss damage claim", "फसल बीमा योजना प्रीमियम नुकसान दावा", "पीक विमा योजना हप्ता नुकसान दावा"],
+    "title": {"en": "Crop insurance (PMFBY)", "hi": "फसल बीमा (पीएमएफबीवाई)", "mr": "पीक विमा (पीएमएफबीवाय)"},
+    "answer": {
+      "en": "Under Pradhan Mantri Fasal Bima Yojana the farmer pays a small premium: 2% of the sum insured for kharif crops, 1.5% for rabi crops and 5% for commercial and horticulture crops. The rest is paid by the government. Enrol through your bank, a Common Service Centre or the PMFBY portal before the cut-off date, and report crop loss within 72 hours.",
+      "hi": "प्रधानमंत्री फसल बीमा योजना में किसान थोड़ा प्रीमियम देता है: खरीफ फसलों के लिए बीमा राशि का 2%, रबी के लिए 1.5% और व्यावसायिक व बागवानी फसलों के लिए 5%। बाकी सरकार देती है। अंतिम तारीख से पहले बैंक, कॉमन सर्विस सेंटर या पीएमएफबीवाई पोर्टल से नामांकन करें और फसल नुकसान की सूचना 72 घंटे में दें।",
+      "mr": "प्रधानमंत्री पीक विमा योजनेत शेतकरी थोडा हप्ता भरतो: खरीप पिकांसाठी विमा रकमेच्या 2%, रब्बीसाठी 1.5% आणि व्यापारी व फळपिकांसाठी 5%. उरलेली रक्कम सरकार भरते. अंतिम तारखेपूर्वी बँक, आपले सरकार सेवा केंद्र किंवा पीएमएफबीवाय पोर्टलवरून नोंदणी करा आणि पीक नुकसानीची माहिती 72 तासांत द्या."
+    },
+    "source": "PMFBY, Government of India (summarised)"
+  },
+  {
+    "id": "helpline",
+    "keywords": ["helpline call expert talk human kisan call centre number phone", "हेल्पलाइन कॉल विशेषज्ञ किसान कॉल सेंटर नंबर", "हेल्पलाइन कॉल तज्ञ किसान कॉल सेंटर नंबर"],
+    "title": {"en": "Talk to an expert", "hi": "विशेषज्ञ से बात करें", "mr": "तज्ञांशी बोला"},
+    "answer": {
+      "en": "For anything I cannot answer, call the Kisan Call Centre on the toll-free number 1800-180-1551, or visit your nearest Krishi Vigyan Kendra. Tell them your crop, what you see on the plant and since when.",
+      "hi": "जो सवाल मैं हल न कर सकूँ, उसके लिए किसान कॉल सेंटर के टोल-फ्री नंबर 1800-180-1551 पर कॉल करें या नज़दीकी कृषि विज्ञान केंद्र जाएँ। उन्हें अपनी फसल, पौधे पर क्या दिख रहा है और कब से, यह बताएँ।",
+      "mr": "मला उत्तर देता न येणाऱ्या प्रश्नांसाठी किसान कॉल सेंटरच्या टोल-फ्री क्रमांक 1800-180-1551 वर कॉल करा किंवा जवळच्या कृषी विज्ञान केंद्राला भेट द्या. त्यांना तुमचे पीक, झाडावर काय दिसते आणि केव्हापासून, हे सांगा."
+    },
+    "source": "Kisan Call Centre, Government of India"
+  }
+]
