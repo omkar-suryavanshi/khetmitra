@@ -2,8 +2,7 @@
 
 Prototype for the Adaptics Open Innovation Hackathon, Round 2.
 
-**Live demo:** https://omkar3631-khetmitra.hf.space  
-**Hugging Face Space:** https://huggingface.co/spaces/omkar3631/khetmitra
+**Live demo:** https://omkar-suryavanshi.github.io/khetmitra/ (runs fully in your browser, open it in Chrome or Edge for voice)
 
 KhetMitra is a chat assistant that a small farmer can use by voice or text in English, Hindi or Marathi. It does three things:
 
@@ -24,12 +23,17 @@ Open http://127.0.0.1:8000 in Google Chrome or Microsoft Edge. Voice input uses 
 
 On Windows you can also double-click `run.bat`.
 
-With Docker (this is how the live demo runs on Hugging Face Spaces):
+With Docker:
 
 ```
 docker build -t khetmitra .
 docker run -p 7860:7860 khetmitra
 ```
+
+## Two ways it runs
+
+- **Server version** (`app/`, `static/`): FastAPI backend with PyTorch, scikit-learn and LightGBM. This is the version to connect to WhatsApp.
+- **Browser version** (`docs/`, the live demo): the same disease model exported to ONNX and run with ONNX Runtime Web, the same retrieval rebuilt in JavaScript, and the price forecasts pre-computed with LightGBM. `python tools/build_web.py` rebuilds it from the server code. The heatmap is computed in the forward pass: for EfficientNet, Grad-CAM's channel weights equal the final linear layer's weights, so the browser gives the same heatmap without gradients.
 
 ## How it works
 
@@ -62,6 +66,8 @@ app/market.py        sample prices, LightGBM forecast, sell-or-wait advice
 static/index.html    chat page with voice
 static/examples/     sample leaf photos
 models/leafnet.pt    trained disease model (16 MB)
+tools/build_web.py   builds the browser version into docs/
+docs/                browser version served by GitHub Pages
 ```
 
 Built by Omkar Suryavanshi.
